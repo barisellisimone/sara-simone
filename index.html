@@ -40,6 +40,7 @@ section{padding:76px 22px}
 h2{font-size:clamp(2.1rem,7vw,3.1rem);color:var(--red);margin:8px 0}
 
 /* INVITO */
+.invito p.rsvp{font-family:'Jost',sans-serif;font-style:normal;font-size:.95rem;letter-spacing:.04em;margin-top:26px;padding-top:22px;border-top:1px solid var(--gold-soft);max-width:420px;color:var(--wine)}
 .invito p{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-style:italic;max-width:560px;margin:0 auto;color:var(--ink)}
 
 /* STRIP FOTO */
@@ -98,13 +99,16 @@ footer h2{color:var(--gold-soft);font-size:2.6rem}
 footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 .fade{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
 .fade.v{opacity:1;transform:none}
+.lang{position:fixed;top:12px;right:12px;z-index:40;background:rgba(252,249,242,.92);border:1px solid var(--gold);color:var(--wine);font-family:'Jost',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;padding:8px 13px;cursor:pointer;backdrop-filter:blur(4px)}
+.lang:hover{background:var(--wine);color:var(--ivory)}
 </style>
 </head>
 <body>
+<button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
 
 <header class="hero">
   <div class="in">
-    <div class="eyebrow">Ci sposiamo</div>
+    <div class="eyebrow" data-en="We&#x27;re getting married">Ci sposiamo</div>
     <h1>Sara <em>&amp;</em> Simone</h1>
     <div class="date">14 · 05 · 2027</div>
     <div class="where">Flero · Rezzato</div>
@@ -113,11 +117,11 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 </header>
 
 <div class="count">
-  <div class="eyebrow">Mancano</div>
+  <div class="eyebrow" data-en="Countdown">Mancano</div>
   <div class="row">
-    <div><b id="g">–</b><span>giorni</span></div>
-    <div><b id="o">–</b><span>ore</span></div>
-    <div><b id="m">–</b><span>minuti</span></div>
+    <div><b id="g">–</b><span data-en="days">giorni</span></div>
+    <div><b id="o">–</b><span data-en="hours">ore</span></div>
+    <div><b id="m">–</b><span data-en="minutes">minuti</span></div>
   </div>
 </div>
 
@@ -125,7 +129,8 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
   <div class="wrap">
     <div class="eyebrow">Save the date</div>
     <div class="orn"><i></i></div>
-    <p>Due culture, due cerimonie, un'unica grande festa.<br>Saremo felici di averti con noi per condividere questo giorno.</p>
+    <p data-en="Two cultures, two ceremonies, one big celebration.&lt;br&gt;We would be delighted to have you with us to share this day.">Due culture, due cerimonie, un'unica grande festa.<br>Saremo felici di averti con noi per condividere questo giorno.</p>
+    <p class="rsvp" data-en="Please let us know whether you can join us by February 2027.">Ti chiediamo di confermare la tua partecipazione entro febbraio 2027.</p>
   </div>
 </section>
 
@@ -138,30 +143,30 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 <section class="prog" id="programma">
   <div class="wrap fade">
     <div class="center">
-      <div class="eyebrow">Il programma</div>
-      <h2>Una giornata, due luoghi</h2>
+      <div class="eyebrow" data-en="The schedule">Il programma</div>
+      <h2 data-en="One day, two places">Una giornata, due luoghi</h2>
       <div class="orn"><i></i></div>
     </div>
 
     <div class="day">
-      <h3>Al mattino · Flero</h3>
+      <h3 data-en="Morning · Flero">Al mattino · Flero</h3>
       <div class="sub">Gurdwara Singh Sabha</div>
       <div class="tl">
-        <div class="ev"><div class="t">9:00</div><div class="d"><h4>Colazione indiana</h4><p>Ci ritroviamo insieme per iniziare la giornata.</p></div></div>
-        <div class="ev"><div class="t">9:30</div><div class="d"><h4>Cerimonia religiosa</h4><p>Rito tradizionale. Per entrare è richiesto il capo coperto e un abbigliamento rispettoso.</p></div></div>
-        <div class="ev"><div class="t">11:30</div><div class="d"><h4>Fine cerimonia</h4><p>Ci trasferiamo a Villa Fenaroli.</p></div></div>
+        <div class="ev"><div class="t">9:00</div><div class="d"><h4 data-en="Indian breakfast">Colazione indiana</h4><p data-en="We gather together to start the day.">Ci ritroviamo insieme per iniziare la giornata.</p></div></div>
+        <div class="ev"><div class="t">9:30</div><div class="d"><h4 data-en="Religious ceremony">Cerimonia religiosa</h4><p data-en="Traditional ritual. Head covering and respectful clothing are required to enter.">Rito tradizionale. Per entrare è richiesto il capo coperto e un abbigliamento rispettoso.</p></div></div>
+        <div class="ev"><div class="t">11:30</div><div class="d"><h4 data-en="End of the ceremony">Fine cerimonia</h4><p data-en="We move on to Villa Fenaroli.">Ci trasferiamo a Villa Fenaroli.</p></div></div>
       </div>
     </div>
 
     <div class="day">
-      <h3>A mezzogiorno · Rezzato</h3>
+      <h3 data-en="Midday · Rezzato">A mezzogiorno · Rezzato</h3>
       <div class="sub">Villa Fenaroli Palace Hotel</div>
       <div class="tl">
-        <div class="ev"><div class="t">12:30</div><div class="d"><h4>Rito civile</h4><p>Lo scambio delle promesse.</p></div></div>
-        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4>Aperitivo e pranzo</h4><p>Brindisi, buon cibo e tanta compagnia.</p></div></div>
-        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4>Taglio della torta</h4></div></div>
-        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4>Festa</h4><p>Musica e balli fino a sera.</p></div></div>
-        <div class="ev"><div class="t">22:00</div><div class="d"><h4>Fine serata</h4></div></div>
+        <div class="ev"><div class="t">12:30</div><div class="d"><h4 data-en="Civil ceremony">Rito civile</h4><p data-en="The exchange of vows.">Lo scambio delle promesse.</p></div></div>
+        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4 data-en="Aperitif and lunch">Aperitivo e pranzo</h4><p data-en="Toasts, good food and great company.">Brindisi, buon cibo e tanta compagnia.</p></div></div>
+        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4 data-en="Cake cutting">Taglio della torta</h4></div></div>
+        <div class="ev"><div class="t tbd">TBD</div><div class="d"><h4 data-en="Party">Festa</h4><p data-en="Music and dancing into the evening.">Musica e balli fino a sera.</p></div></div>
+        <div class="ev"><div class="t">22:00</div><div class="d"><h4 data-en="End of the evening">Fine serata</h4></div></div>
       </div>
     </div>
   </div>
@@ -170,22 +175,22 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 <section id="cerimonia">
   <div class="wrap fade">
     <div class="center">
-      <div class="eyebrow">Cerimonia al Gurdwara</div>
-      <h2>Qualche indicazione</h2>
+      <div class="eyebrow" data-en="Ceremony at the Gurdwara">Cerimonia al Gurdwara</div>
+      <h2 data-en="A few guidelines">Qualche indicazione</h2>
       <div class="orn"><i></i></div>
-      <p style="max-width:560px;margin:0 auto">Il gurdwara è un luogo sacro per la comunità sikh e accoglie tutti con rispetto. Ecco cosa ci aiuterà a viverlo al meglio.</p>
+      <p style="max-width:560px;margin:0 auto" data-en="The gurdwara is a sacred place for the Sikh community and welcomes everyone with respect. Here is what will help you experience it at its best.">Il gurdwara è un luogo sacro per la comunità sikh e accoglie tutti con rispetto. Ecco cosa ci aiuterà a viverlo al meglio.</p>
     </div>
     <div class="rules">
-      <div class="rule"><b>Testa coperta</b>Uomini e donne devono tenere il capo coperto con un foulard o un fazzoletto. All'ingresso ne troverete a disposizione.</div>
-      <div class="rule"><b>Scarpe fuori, piedi nudi</b>Le scarpe si lasciano all'ingresso.</div>
-      <div class="rule"><b>Abbigliamento rispettoso</b>Spalle e gambe coperte: evitate abiti corti, scollati o trasparenti.</div>
-      <div class="rule"><b>Niente alcol, tabacco o carne</b>Non si può entrare con questi prodotti. Anche il cibo servito nel gurdwara è vegetariano.</div>
-      <div class="rule"><b>Si siede a terra</b>Gli ospiti si siedono sul pavimento, uomini da un lato e donne dall'altro. Evitate di puntare i piedi verso il libro sacro.</div>
-      <div class="rule"><b>Silenzio e telefoni</b>Mantenete un tono basso e telefoni silenziosi.</div>
+      <div class="rule"><b data-en="Head covered">Testa coperta</b><span data-en="Men and women must keep their heads covered with a scarf or a handkerchief. Some are available at the entrance.">Uomini e donne devono tenere il capo coperto con un foulard o un fazzoletto. All'ingresso ne troverete a disposizione.</span></div>
+      <div class="rule"><b data-en="Shoes off, bare feet">Scarpe fuori, piedi nudi</b><span data-en="Shoes are left at the entrance.">Le scarpe si lasciano all'ingresso.</span></div>
+      <div class="rule"><b data-en="Respectful clothing">Abbigliamento rispettoso</b><span data-en="Shoulders and legs covered: please avoid short, low-cut or sheer clothing.">Spalle e gambe coperte: evitate abiti corti, scollati o trasparenti.</span></div>
+      <div class="rule"><b data-en="No alcohol, tobacco or meat">Niente alcol, tabacco o carne</b><span data-en="These items cannot be brought inside. The food served in the gurdwara is vegetarian as well.">Non si può entrare con questi prodotti. Anche il cibo servito nel gurdwara è vegetariano.</span></div>
+      <div class="rule"><b data-en="Seated on the floor">Si siede a terra</b><span data-en="Guests sit on the floor, men on one side and women on the other. Please avoid pointing your feet towards the holy book.">Gli ospiti si siedono sul pavimento, uomini da un lato e donne dall'altro. Evitate di puntare i piedi verso il libro sacro.</span></div>
+      <div class="rule"><b data-en="Quiet and phones">Silenzio e telefoni</b><span data-en="Please keep your voice low and your phone on silent.">Mantenete un tono basso e telefoni silenziosi.</span></div>
     </div>
     <div class="spieg">
-      <h3>La cerimonia: Anand Karaj</h3>
-      <p>Anand Karaj significa "cerimonia della gioia". Gli sposi siedono davanti al Guru Granth Sahib, il libro sacro dei sikh, mentre vengono cantati inni (kirtan). Poi, a ogni lettura dei quattro inni nuziali, i due compiono un giro attorno al libro, simbolo del cammino che iniziano insieme. Al termine si condivide il karah prasad, un dolce offerto a tutti i presenti.</p>
+      <h3 data-en="The ceremony: Anand Karaj">La cerimonia: Anand Karaj</h3>
+      <p data-en="Anand Karaj means &quot;ceremony of joy&quot;. The couple sit before the Guru Granth Sahib, the Sikh holy book, while hymns (kirtan) are sung. Then, at each reading of the four wedding hymns, they walk once around the book, a symbol of the journey they begin together. At the end, karah prasad, a sweet offering, is shared with everyone present.">Anand Karaj significa "cerimonia della gioia". Gli sposi siedono davanti al Guru Granth Sahib, il libro sacro dei sikh, mentre vengono cantati inni (kirtan). Poi, a ogni lettura dei quattro inni nuziali, i due compiono un giro attorno al libro, simbolo del cammino che iniziano insieme. Al termine si condivide il karah prasad, un dolce offerto a tutti i presenti.</p>
     </div>
   </div>
 </section>
@@ -193,22 +198,22 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 <section id="dove">
   <div class="wrap fade">
     <div class="center">
-      <div class="eyebrow">Dove</div>
-      <h2>Come raggiungerci</h2>
+      <div class="eyebrow" data-en="Where">Dove</div>
+      <h2 data-en="How to find us">Come raggiungerci</h2>
       <div class="orn"><i></i></div>
     </div>
     <div class="luoghi" style="margin-top:34px">
       <div class="card">
-        <div class="ora">Ore 9:00</div>
+        <div class="ora" data-en="9:00 AM">Ore 9:00</div>
         <h3>Gurdwara Singh Sabha</h3>
         <address>Via Pablo Neruda 48<br>25020 Flero (BS)</address>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gurdwara+Singh+Sabha+Via+Pablo+Neruda+48+Flero">Apri la mappa</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Gurdwara+Singh+Sabha+Via+Pablo+Neruda+48+Flero" data-en="Open map">Apri la mappa</a>
       </div>
       <div class="card">
-        <div class="ora">Ore 12:30</div>
+        <div class="ora" data-en="12:30 PM">Ore 12:30</div>
         <h3>Villa Fenaroli</h3>
         <address>Via Mazzini 14<br>25086 Rezzato (BS)</address>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Fenaroli+Palace+Hotel+Via+Mazzini+14+Rezzato">Apri la mappa</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Fenaroli+Palace+Hotel+Via+Mazzini+14+Rezzato" data-en="Open map">Apri la mappa</a>
       </div>
     </div>
   </div>
@@ -217,8 +222,8 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
 <section class="gal">
   <div class="wrap fade">
     <div class="center">
-      <div class="eyebrow">Noi</div>
-      <h2>Qualche momento insieme</h2>
+      <div class="eyebrow" data-en="Us">Noi</div>
+      <h2 data-en="A few moments together">Qualche momento insieme</h2>
       <div class="orn"><i></i></div>
     </div>
     <div class="mos">
@@ -252,6 +257,12 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
   var lb=document.getElementById('lb'),li=lb.querySelector('img');
   document.querySelectorAll('.mos img').forEach(function(i){i.onclick=function(){li.src=i.src;lb.classList.add('on')}});
   lb.onclick=function(){lb.classList.remove('on')};
+  var en=false,btn=document.getElementById('lang'),els=document.querySelectorAll('[data-en]');
+  els.forEach(function(e){e.setAttribute('data-it',e.innerHTML)});
+  btn.onclick=function(){en=!en;
+    els.forEach(function(e){e.innerHTML=e.getAttribute(en?'data-en':'data-it')});
+    document.documentElement.lang=en?'en':'it';
+    btn.textContent=en?'IT':'EN';btn.setAttribute('aria-label',en?'Passa all\'italiano':'Switch to English')};
 })();
 </script>
 </body>
