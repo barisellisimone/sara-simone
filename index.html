@@ -41,6 +41,7 @@ h2{font-size:clamp(2.1rem,7vw,3.1rem);color:var(--red);margin:8px 0}
 
 /* INVITO */
 .invito p.rsvp{font-family:'Jost',sans-serif;font-style:normal;font-size:.95rem;letter-spacing:.04em;margin-top:26px;padding-top:22px;border-top:1px solid var(--gold-soft);max-width:420px;color:var(--wine)}
+.invito p.rsvpbtn{margin-top:16px;font-style:normal}
 .invito p{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-style:italic;max-width:560px;margin:0 auto;color:var(--ink)}
 
 /* STRIP FOTO */
@@ -131,6 +132,7 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
     <div class="orn"><i></i></div>
     <p data-en="Two cultures, two ceremonies, one big celebration.&lt;br&gt;We would be delighted to have you with us to share this day.">Due culture, due cerimonie, un'unica grande festa.<br>Saremo felici di averti con noi per condividere questo giorno.</p>
     <p class="rsvp" data-en="Please let us know whether you can join us by February 2027.">Ti chiediamo di confermare la tua partecipazione entro febbraio 2027.</p>
+    <p class="rsvpbtn"><a class="btn" id="wa" href="https://wa.me/393484252154?text=Ciao%20Sara%20e%20Simone%21%20Confermo%20la%20mia%20partecipazione%20al%20matrimonio%20del%2014%20maggio%202027.%0ANome%20e%20cognome%3A%20%0ANumero%20di%20persone%3A%20" data-href-it="https://wa.me/393484252154?text=Ciao%20Sara%20e%20Simone%21%20Confermo%20la%20mia%20partecipazione%20al%20matrimonio%20del%2014%20maggio%202027.%0ANome%20e%20cognome%3A%20%0ANumero%20di%20persone%3A%20" data-href-en="https://wa.me/393484252154?text=Hi%20Sara%20and%20Simone%21%20I%27m%20happy%20to%20confirm%20my%20attendance%20at%20your%20wedding%20on%2014%20May%202027.%0AFull%20name%3A%20%0ANumber%20of%20guests%3A%20" data-en="Confirm on WhatsApp">Conferma su WhatsApp</a></p>
   </div>
 </section>
 
@@ -262,6 +264,7 @@ footer p{letter-spacing:.3em;font-size:.8rem;opacity:.85;margin-top:6px}
   btn.onclick=function(){en=!en;
     els.forEach(function(e){e.innerHTML=e.getAttribute(en?'data-en':'data-it')});
     document.documentElement.lang=en?'en':'it';
+    var wa=document.getElementById('wa');wa.href=wa.getAttribute(en?'data-href-en':'data-href-it');
     btn.textContent=en?'IT':'EN';btn.setAttribute('aria-label',en?'Passa all\'italiano':'Switch to English')};
 })();
 </script>
