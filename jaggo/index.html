@@ -88,6 +88,13 @@ footer .gur{font-size:3.4rem}
 footer p{letter-spacing:.3em;font-size:.78rem;opacity:.85;margin-top:4px}
 .fade{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
 .fade.v{opacity:1;transform:none}
+.gal2 .mos{columns:2 150px;column-gap:8px;margin-top:30px}
+@media(min-width:720px){.gal2 .mos{columns:3}}
+.gal2 .mos img{width:100%;display:block;margin-bottom:8px;border-radius:10px;cursor:zoom-in;transition:.3s}
+.gal2 .mos img:hover{opacity:.88}
+.lb{position:fixed;inset:0;background:rgba(40,8,24,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:92vh}
 </style>
 </head>
 <body>
@@ -146,6 +153,21 @@ footer p{letter-spacing:.3em;font-size:.78rem;opacity:.85;margin-top:4px}
   </div>
 </section>
 
+<section class="sand gal2">
+  <div class="wrap center fade">
+    <div class="eyebrow">Noi</div>
+    <h2>Qualche momento insieme</h2>
+    <div class="mos">
+      <img src="../img/risata.jpg" alt="" loading="lazy">
+      <img src="../img/moulin.jpg" alt="" loading="lazy">
+      <img src="../img/mare.jpg" alt="" loading="lazy">
+      <img src="../img/aeroporto.jpg" alt="" loading="lazy">
+      <img src="../img/vigne-passeggiata.jpg" alt="" loading="lazy">
+      <img src="../img/specchio.jpg" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap center fade">
     <div class="eyebrow">Dove e quando</div>
@@ -167,10 +189,15 @@ footer p{letter-spacing:.3em;font-size:.78rem;opacity:.85;margin-top:4px}
   <p>SARA &amp; SIMONE · 12 · 05 · 2027</p>
 </footer>
 
+<div class="lb" id="lb"><img alt=""></div>
+
 <script>
 (function(){
   var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.12});
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el)});
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('.gal2 .mos img').forEach(function(i){i.onclick=function(){li.src=i.src;lb.classList.add('on')}});
+  lb.onclick=function(){lb.classList.remove('on')};
 })();
 </script>
 </body>
